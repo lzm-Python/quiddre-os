@@ -15,16 +15,28 @@ Quiddre Mobile OS 是 AOSP 的定制发行版，不是从零写内核。它由�
 
 设备层不在本期范围内，因此没有机型适配的坑，也不受硬件限制。
 
+## 下载
+
+桌面外壳已经能装到安卓设备上，不必等整个系统编出来：
+
+**[Quiddre Mobile 0.1.0 APK](https://github.com/lzm-Python/quiddre-os/releases/download/mobile-0.1.0/QuiddreMobile-0.1.0.apk)** · 54,118 字节 · SHA-256 `45d0d058...025c24`
+
+包名 `com.quiddre.launcher`，minSdk 21，不申请任何权限，双 intent-filter（普通应用 + 默认桌面）。装法与已验环境见 [mobile-0.1.0 发布说明](https://github.com/lzm-Python/quiddre-os/releases/tag/mobile-0.1.0)。
+
 ## 目录
 
 ```
 aosp/device/quiddre/quiddre_x86_64/   产品配置（product makefile、BoardConfig、overlay）
 aosp/vendor/quiddre/branding/         品牌资源（开机动画、壁纸、字体）
+launcher/app/                         Android 桌面外壳工程（手工打包链，产出可安装 APK）
 launcher/prototype/                   掌心环桌面原型（单文件 HTML，可直接打开）
+launcher/prototype/_pack/             界面本体的 gzip+base64 分片与还原脚本
 scripts/                              编译脚本、模拟器启动脚本
 docs/                                 路线图、品牌规范、设计说明
 assets/                               设计源图与资源生成脚本
 ```
+
+`launcher/app` 是能独立出包的部分，不依赖 AOSP 编译。要重新打一个 APK，在 `launcher/app` 目录下设好签名口令环境变量，跑 `build.ps1` 即可；它只用 Android SDK 的 aapt2 / d8 / zipalign / apksigner，不需要 gradle。
 
 ## 命名约定
 
